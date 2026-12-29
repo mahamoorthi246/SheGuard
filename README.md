@@ -1,4 +1,6 @@
-# SheGuard AI — Audio Intelligence Module
+# SheGuard
+
+## SheGuard AI — Audio Intelligence Module
 
 Modular, testable Python audio intelligence pipeline for the **SheGuard AI** women's safety project.
 
