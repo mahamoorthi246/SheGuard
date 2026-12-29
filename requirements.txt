@@ -1,0 +1,15 @@
+# SheGuard AI — Audio Intelligence Module Dependencies
+# Tested on Python 3.9.5 (Windows) in the existing `venv`.
+# Note: Pretrained YAMNet weights are downloaded on first load into `models/yamnet_cache/`
+# (not bundled with pip packages). Do NOT download the full AudioSet dataset.
+
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.13.1
+librosa==0.11.0
+tensorflow==2.20.0
+tf_keras==2.20.1
+tensorflow-hub==0.16.1
+keras==3.10.0
+protobuf==6.33.6
+pytest==8.4.2
