@@ -1,0 +1,508 @@
+{
+  "experiment_type": "MATCHED_ENCODER_SUBSET_DIAGNOSTIC_ONLY",
+  "not_production_validated": true,
+  "subset": {
+    "pairs": "pair_023 through pair_045",
+    "num_pairs": 23,
+    "num_recordings": 46,
+    "num_live": 23,
+    "num_playback": 23,
+    "encoder_isft": "Lavf62.12.104 (matched across all 46 files)",
+    "sample_rate_hz": 48000,
+    "bit_depth": "PCM_16",
+    "raw_channels": 2,
+    "num_features": 120
+  },
+  "limitations": [
+    "Small sample size: only 23 pairs (46 recordings), ~4-5 pairs per validation fold \u2014 higher metric variance than the 45-pair pilot.",
+    "Separate capture-session LastWriteTime windows (LIVE 14:09-14:30 vs PLAYBACK 18:26-18:42) remain unresolved.",
+    "Single playback device (laptop_speaker) remains unresolved; cross-device generalization is untested.",
+    "Diagnostic only: does not establish real-world live-vs-playback accuracy."
+  ],
+  "cv_scheme": "GroupKFold(n_splits=5) grouped strictly by pair_id",
+  "models": {
+    "logistic_regression": {
+      "out_of_fold": {
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "eer_threshold": 0.8541731307681983,
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1": 0.9787234042553191,
+        "false_playback_rate_on_live": 0.043478260869565216,
+        "false_live_rate_on_playback": 0.0,
+        "confusion_matrix": {
+          "tn_live": 22,
+          "fp_live_as_pb": 1,
+          "fn_pb_as_live": 0,
+          "tp_pb": 23
+        },
+        "threshold": 0.5
+      },
+      "comparison_vs_45_pair_pilot": {
+        "pilot_45_roc_auc": 1.0,
+        "subset_23_roc_auc": 1.0,
+        "pilot_45_eer": 0.0,
+        "subset_23_eer": 0.0,
+        "pilot_45_f1": 0.989010989010989,
+        "subset_23_f1": 0.9787234042553191,
+        "pilot_45_fpr": 0.022222222222222223,
+        "subset_23_fpr": 0.043478260869565216,
+        "pilot_45_fnr": 0.0,
+        "subset_23_fnr": 0.0
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9797640674680653,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_027",
+            "pair_032",
+            "pair_037",
+            "pair_042",
+            "pair_045"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.8541731307681983,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_028",
+            "pair_033",
+            "pair_034",
+            "pair_038",
+            "pair_043"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9175409777482001,
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "false_playback_rate_on_live": 0.2,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 1,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_023",
+            "pair_024",
+            "pair_029",
+            "pair_039",
+            "pair_044"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9908525084194358,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_025",
+            "pair_030",
+            "pair_035",
+            "pair_040"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9955493322029544,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_026",
+            "pair_031",
+            "pair_036",
+            "pair_041"
+          ]
+        }
+      ]
+    },
+    "rbf_svm": {
+      "out_of_fold": {
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "eer_threshold": 0.6187416458450058,
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1": 0.9787234042553191,
+        "false_playback_rate_on_live": 0.043478260869565216,
+        "false_live_rate_on_playback": 0.0,
+        "confusion_matrix": {
+          "tn_live": 22,
+          "fp_live_as_pb": 1,
+          "fn_pb_as_live": 0,
+          "tp_pb": 23
+        },
+        "threshold": 0.5
+      },
+      "comparison_vs_45_pair_pilot": {
+        "pilot_45_roc_auc": 0.9990123456790123,
+        "subset_23_roc_auc": 1.0,
+        "pilot_45_eer": 0.03333333333333331,
+        "subset_23_eer": 0.0,
+        "pilot_45_f1": 0.9777777777777777,
+        "subset_23_f1": 0.9787234042553191,
+        "pilot_45_fpr": 0.022222222222222223,
+        "subset_23_fpr": 0.043478260869565216,
+        "pilot_45_fnr": 0.022222222222222223,
+        "subset_23_fnr": 0.0
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.7225690191800863,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_027",
+            "pair_032",
+            "pair_037",
+            "pair_042",
+            "pair_045"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.6187416458450058,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_028",
+            "pair_033",
+            "pair_034",
+            "pair_038",
+            "pair_043"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.8309103154172807,
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "false_playback_rate_on_live": 0.2,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 1,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_023",
+            "pair_024",
+            "pair_029",
+            "pair_039",
+            "pair_044"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.887745772375565,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_025",
+            "pair_030",
+            "pair_035",
+            "pair_040"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.8714102178112334,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_026",
+            "pair_031",
+            "pair_036",
+            "pair_041"
+          ]
+        }
+      ]
+    },
+    "random_forest": {
+      "out_of_fold": {
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "eer_threshold": 0.55,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_playback_rate_on_live": 0.0,
+        "false_live_rate_on_playback": 0.0,
+        "confusion_matrix": {
+          "tn_live": 23,
+          "fp_live_as_pb": 0,
+          "fn_pb_as_live": 0,
+          "tp_pb": 23
+        },
+        "threshold": 0.5
+      },
+      "comparison_vs_45_pair_pilot": {
+        "pilot_45_roc_auc": 1.0,
+        "subset_23_roc_auc": 1.0,
+        "pilot_45_eer": 0.0,
+        "subset_23_eer": 0.0,
+        "pilot_45_f1": 1.0,
+        "subset_23_f1": 1.0,
+        "pilot_45_fpr": 0.0,
+        "subset_23_fpr": 0.0,
+        "pilot_45_fnr": 0.0,
+        "subset_23_fnr": 0.0
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.825,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_027",
+            "pair_032",
+            "pair_037",
+            "pair_042",
+            "pair_045"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.55,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_028",
+            "pair_033",
+            "pair_034",
+            "pair_038",
+            "pair_043"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.65,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 5,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 5
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 5,
+          "val_pairs": [
+            "pair_023",
+            "pair_024",
+            "pair_029",
+            "pair_039",
+            "pair_044"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.84,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_025",
+            "pair_030",
+            "pair_035",
+            "pair_040"
+          ]
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.935,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 4,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 4
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 4,
+          "val_pairs": [
+            "pair_026",
+            "pair_031",
+            "pair_036",
+            "pair_041"
+          ]
+        }
+      ]
+    }
+  }
+}

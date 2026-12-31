@@ -1,0 +1,370 @@
+{
+  "experiment_type": "OFFLINE_CONTROLLED_PILOT_ONLY",
+  "not_production_validated": true,
+  "limitations": [
+    "All 45 LIVE recordings came from a single afternoon session (2026-12-26 14:09-14:30).",
+    "All 45 PLAYBACK recordings came from a separate evening session (2026-12-26 18:26-18:42).",
+    "Only a single playback device (laptop_speaker) was used.",
+    "Session background noise and single-speaker EQ may inflate pilot metrics.",
+    "Channel asymmetry in raw files (aud1-22 mono vs aud23-45 & playback stereo) was removed by mono downmix."
+  ],
+  "dataset": {
+    "num_recordings": 90,
+    "num_live": 45,
+    "num_playback": 45,
+    "num_pairs": 45,
+    "sample_rate_hz": 48000,
+    "num_features": 120
+  },
+  "cv_scheme": "GroupKFold(n_splits=5) grouped strictly by pair_id",
+  "models": {
+    "logistic_regression": {
+      "out_of_fold": {
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "eer_threshold": 0.8686793504401907,
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1": 0.989010989010989,
+        "false_playback_rate_on_live": 0.022222222222222223,
+        "false_live_rate_on_playback": 0.0,
+        "confusion_matrix": {
+          "tn_live": 44,
+          "fp_live_as_pb": 1,
+          "fn_pb_as_live": 0,
+          "tp_pb": 45
+        },
+        "threshold": 0.5
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9748359415905207,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.8686793504401907,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9439476429899338,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9356593112544642,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9424504446243278,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "false_playback_rate_on_live": 0.1111111111111111,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 8,
+            "fp_live_as_pb": 1,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 9
+        }
+      ]
+    },
+    "rbf_svm": {
+      "out_of_fold": {
+        "roc_auc": 0.9990123456790123,
+        "eer": 0.03333333333333331,
+        "eer_threshold": 0.6775956198103765,
+        "precision": 0.9777777777777777,
+        "recall": 0.9777777777777777,
+        "f1": 0.9777777777777777,
+        "false_playback_rate_on_live": 0.022222222222222223,
+        "false_live_rate_on_playback": 0.022222222222222223,
+        "confusion_matrix": {
+          "tn_live": 44,
+          "fp_live_as_pb": 1,
+          "fn_pb_as_live": 1,
+          "tp_pb": 44
+        },
+        "threshold": 0.5
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9546844418639938,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.7847958980720695,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.9363593274774519,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.47199470816965056,
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.1111111111111111,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 1,
+            "tp_pb": 8
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.7938869095679677,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "false_playback_rate_on_live": 0.1111111111111111,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 8,
+            "fp_live_as_pb": 1,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 9
+        }
+      ]
+    },
+    "random_forest": {
+      "out_of_fold": {
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "eer_threshold": 0.72,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_playback_rate_on_live": 0.0,
+        "false_live_rate_on_playback": 0.0,
+        "confusion_matrix": {
+          "tn_live": 45,
+          "fp_live_as_pb": 0,
+          "fn_pb_as_live": 0,
+          "tp_pb": 45
+        },
+        "threshold": 0.5
+      },
+      "folds": [
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.795,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 1,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.72,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 2,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.76,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 3,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.72,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 4,
+          "num_val_pairs": 9
+        },
+        {
+          "roc_auc": 1.0,
+          "eer": 0.0,
+          "eer_threshold": 0.795,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_playback_rate_on_live": 0.0,
+          "false_live_rate_on_playback": 0.0,
+          "confusion_matrix": {
+            "tn_live": 9,
+            "fp_live_as_pb": 0,
+            "fn_pb_as_live": 0,
+            "tp_pb": 9
+          },
+          "threshold": 0.5,
+          "fold": 5,
+          "num_val_pairs": 9
+        }
+      ]
+    }
+  }
+}

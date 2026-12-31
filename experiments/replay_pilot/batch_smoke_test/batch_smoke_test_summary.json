@@ -1,0 +1,82 @@
+{
+  "test_type": "INFERENCE_SMOKE_TEST_ONLY",
+  "not_accuracy_evaluation": true,
+  "disclaimer": "These 90 recordings were used to fit the pilot models. Results verify runtime stability, latency, and file handling \u2014 NOT generalization accuracy.",
+  "total_files": 90,
+  "successful_files": 90,
+  "failed_files": 0,
+  "batch_elapsed_sec": 11.057,
+  "timing_ms": {
+    "total_min": 67.831,
+    "total_median": 98.216,
+    "total_mean": 122.809,
+    "total_max": 2268.027,
+    "warm_median_excl_first": 97.889,
+    "feat_median": 77.716
+  },
+  "space_filenames_verified": [
+    {
+      "file_path": "datasets/playback/playback 14.wav",
+      "status": "OK",
+      "total_ms": 100.747,
+      "lr_pred": "PLAYBACK",
+      "svm_pred": "PLAYBACK",
+      "rf_pred": "PLAYBACK"
+    },
+    {
+      "file_path": "datasets/playback/playback 29.wav",
+      "status": "OK",
+      "total_ms": 98.886,
+      "lr_pred": "PLAYBACK",
+      "svm_pred": "PLAYBACK",
+      "rf_pred": "PLAYBACK"
+    }
+  ],
+  "prediction_distributions": {
+    "logistic_regression": {
+      "LIVE->LIVE": 45,
+      "PLAYBACK->PLAYBACK": 45
+    },
+    "rbf_svm": {
+      "LIVE->LIVE": 45,
+      "PLAYBACK->PLAYBACK": 45
+    },
+    "random_forest": {
+      "LIVE->LIVE": 45,
+      "PLAYBACK->PLAYBACK": 45
+    }
+  },
+  "slowest_5_files": [
+    {
+      "file_path": "datasets/live/aud1.wav",
+      "duration_sec": 9.0735,
+      "feature_extraction_time_ms": 2252.703,
+      "total_inference_time_ms": 2268.027
+    },
+    {
+      "file_path": "datasets/playback/playback34.wav",
+      "duration_sec": 19.4735,
+      "feature_extraction_time_ms": 128.31,
+      "total_inference_time_ms": 156.23
+    },
+    {
+      "file_path": "datasets/playback/playback22.wav",
+      "duration_sec": 17.8335,
+      "feature_extraction_time_ms": 118.423,
+      "total_inference_time_ms": 143.766
+    },
+    {
+      "file_path": "datasets/playback/playback30.wav",
+      "duration_sec": 17.8735,
+      "feature_extraction_time_ms": 115.816,
+      "total_inference_time_ms": 142.135
+    },
+    {
+      "file_path": "datasets/playback/playback24.wav",
+      "duration_sec": 16.8535,
+      "feature_extraction_time_ms": 114.336,
+      "total_inference_time_ms": 139.273
+    }
+  ],
+  "errors": []
+}

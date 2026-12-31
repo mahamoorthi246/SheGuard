@@ -1,0 +1,133 @@
+{
+  "experiment_type": "IN_SAMPLE_WINDOW_SENSITIVITY_ONLY",
+  "not_independent_validation": true,
+  "low_energy_rms_threshold": 0.015,
+  "configs": {
+    "4s_1s": {
+      "window_sec": 4.0,
+      "hop_sec": 1.0,
+      "overlap_pct": 75.0,
+      "clips_evaluated": 90,
+      "clips_insufficient_length": 0,
+      "total_windows": 782,
+      "low_energy_windows": 13,
+      "low_energy_fraction": 0.0166,
+      "peak_norm_gain": {
+        "all_median": 1.427,
+        "all_max": 26.405,
+        "low_energy_median": 10.379
+      },
+      "latency_ms": {
+        "feat_median": 23.481,
+        "feat_p95": 24.511
+      },
+      "models": {
+        "logistic_regression": {
+          "in_sample_window_match_rate": 0.9949,
+          "mean_within_clip_prob_std": 0.0249,
+          "mean_abs_adj_prob_diff": 0.0166,
+          "label_flips_total": 4,
+          "inf_median_ms": 0.575
+        },
+        "rbf_svm": {
+          "in_sample_window_match_rate": 0.477,
+          "mean_within_clip_prob_std": 0.0319,
+          "mean_abs_adj_prob_diff": 0.0273,
+          "label_flips_total": 13,
+          "inf_median_ms": 0.399
+        },
+        "random_forest": {
+          "in_sample_window_match_rate": 0.9898,
+          "mean_within_clip_prob_std": 0.0622,
+          "mean_abs_adj_prob_diff": 0.0528,
+          "label_flips_total": 11,
+          "inf_median_ms": 9.096
+        }
+      }
+    },
+    "6s_1.5s": {
+      "window_sec": 6.0,
+      "hop_sec": 1.5,
+      "overlap_pct": 75.0,
+      "clips_evaluated": 90,
+      "clips_insufficient_length": 0,
+      "total_windows": 411,
+      "low_energy_windows": 5,
+      "low_energy_fraction": 0.0122,
+      "peak_norm_gain": {
+        "all_median": 1.409,
+        "all_max": 20.779,
+        "low_energy_median": 9.039
+      },
+      "latency_ms": {
+        "feat_median": 34.758,
+        "feat_p95": 35.718
+      },
+      "models": {
+        "logistic_regression": {
+          "in_sample_window_match_rate": 1.0,
+          "mean_within_clip_prob_std": 0.0072,
+          "mean_abs_adj_prob_diff": 0.0074,
+          "label_flips_total": 0,
+          "inf_median_ms": 0.587
+        },
+        "rbf_svm": {
+          "in_sample_window_match_rate": 0.6229,
+          "mean_within_clip_prob_std": 0.0889,
+          "mean_abs_adj_prob_diff": 0.1213,
+          "label_flips_total": 65,
+          "inf_median_ms": 0.397
+        },
+        "random_forest": {
+          "in_sample_window_match_rate": 0.9976,
+          "mean_within_clip_prob_std": 0.0419,
+          "mean_abs_adj_prob_diff": 0.0472,
+          "label_flips_total": 1,
+          "inf_median_ms": 9.049
+        }
+      }
+    },
+    "8s_2s": {
+      "window_sec": 8.0,
+      "hop_sec": 2.0,
+      "overlap_pct": 75.0,
+      "clips_evaluated": 89,
+      "clips_insufficient_length": 1,
+      "total_windows": 236,
+      "low_energy_windows": 2,
+      "low_energy_fraction": 0.0085,
+      "peak_norm_gain": {
+        "all_median": 1.401,
+        "all_max": 18.296,
+        "low_energy_median": 10.887
+      },
+      "latency_ms": {
+        "feat_median": 45.523,
+        "feat_p95": 46.667
+      },
+      "models": {
+        "logistic_regression": {
+          "in_sample_window_match_rate": 1.0,
+          "mean_within_clip_prob_std": 0.0024,
+          "mean_abs_adj_prob_diff": 0.0043,
+          "label_flips_total": 0,
+          "inf_median_ms": 0.587
+        },
+        "rbf_svm": {
+          "in_sample_window_match_rate": 0.8432,
+          "mean_within_clip_prob_std": 0.0882,
+          "mean_abs_adj_prob_diff": 0.1738,
+          "label_flips_total": 41,
+          "inf_median_ms": 0.399
+        },
+        "random_forest": {
+          "in_sample_window_match_rate": 1.0,
+          "mean_within_clip_prob_std": 0.0227,
+          "mean_abs_adj_prob_diff": 0.0405,
+          "label_flips_total": 0,
+          "inf_median_ms": 9.017
+        }
+      }
+    }
+  }
+}

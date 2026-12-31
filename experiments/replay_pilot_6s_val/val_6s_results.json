@@ -1,0 +1,272 @@
+{
+  "experiment": "ISOLATED_36_9_LEAKAGE_FREE_6S_VALIDATION",
+  "not_production_ready": true,
+  "train_pairs": 36,
+  "train_windows": 331,
+  "held_out_pairs": [
+    "pair_001",
+    "pair_007",
+    "pair_014",
+    "pair_020",
+    "pair_023",
+    "pair_029",
+    "pair_035",
+    "pair_040",
+    "pair_045"
+  ],
+  "held_out_recordings": 18,
+  "leakage_free_verified": true,
+  "thresholds_unchanged": {
+    "rms_threshold": 0.015,
+    "max_abs_z_threshold": 6.0,
+    "rms_z_threshold": 2.5,
+    "smoothing_windows": 4
+  },
+  "held_out_phone_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "classified_windows": 75,
+    "confusion_matrix": {
+      "tn_live": 34,
+      "fp_live_as_pb": 0,
+      "fn_pb_as_live": 0,
+      "tp_pb": 41,
+      "uncertain_live": 0,
+      "uncertain_pb": 0
+    }
+  },
+  "phone_ood_scores": {
+    "max_abs_z_min": 1.657,
+    "max_abs_z_max": 5.26,
+    "rms_z_min": 0.706,
+    "rms_z_max": 1.262
+  },
+  "amd_ood_check": {
+    "file": "datasets/amd_wasapi/playback/amd_pb_009.wav",
+    "total": 3,
+    "ood": 3,
+    "uncertain": 3,
+    "max_abs_z": [
+      20.901,
+      20.675,
+      20.817
+    ],
+    "rms_z": [
+      2.883,
+      2.841,
+      2.755
+    ]
+  },
+  "silence_check": {
+    "total": 2,
+    "gated": 2,
+    "uncertain": 2
+  },
+  "bypass_violations": 0,
+  "per_pair_results": {
+    "pair_001": {
+      "LIVE": {
+        "total": 3,
+        "live": 3,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 3,
+        "live": 0,
+        "pb": 3,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 3,
+        "rf_pb": 3
+      }
+    },
+    "pair_007": {
+      "LIVE": {
+        "total": 4,
+        "live": 4,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 6,
+        "live": 0,
+        "pb": 6,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 6,
+        "rf_pb": 6
+      }
+    },
+    "pair_014": {
+      "LIVE": {
+        "total": 3,
+        "live": 3,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 5,
+        "live": 0,
+        "pb": 5,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 5,
+        "rf_pb": 5
+      }
+    },
+    "pair_020": {
+      "LIVE": {
+        "total": 5,
+        "live": 5,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 5,
+        "live": 0,
+        "pb": 5,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 5,
+        "rf_pb": 5
+      }
+    },
+    "pair_023": {
+      "LIVE": {
+        "total": 5,
+        "live": 5,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 5,
+        "live": 0,
+        "pb": 5,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 5,
+        "rf_pb": 5
+      }
+    },
+    "pair_029": {
+      "LIVE": {
+        "total": 5,
+        "live": 5,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 4,
+        "live": 0,
+        "pb": 4,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 4,
+        "rf_pb": 4
+      }
+    },
+    "pair_035": {
+      "LIVE": {
+        "total": 4,
+        "live": 4,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 7,
+        "live": 0,
+        "pb": 7,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 7,
+        "rf_pb": 7
+      }
+    },
+    "pair_040": {
+      "LIVE": {
+        "total": 3,
+        "live": 3,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 3,
+        "live": 0,
+        "pb": 3,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 3,
+        "rf_pb": 3
+      }
+    },
+    "pair_045": {
+      "LIVE": {
+        "total": 2,
+        "live": 2,
+        "pb": 0,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 0,
+        "rf_pb": 0
+      },
+      "PLAYBACK": {
+        "total": 3,
+        "live": 0,
+        "pb": 3,
+        "uncertain": 0,
+        "ood": 0,
+        "gated": 0,
+        "lr_pb": 3,
+        "rf_pb": 3
+      }
+    }
+  },
+  "limitations": [
+    "Phone dataset remains session-confounded (separate LIVE/PLAYBACK sessions, single laptop_speaker).",
+    "Single microphone domain (phone mic); AMD WASAPI remains out-of-domain and blocked by ReplayOODGuard.",
+    "Not production ready \u2014 isolated offline validation only."
+  ]
+}

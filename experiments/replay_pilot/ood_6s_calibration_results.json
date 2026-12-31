@@ -1,0 +1,1409 @@
+{
+  "experiment": "ISOLATED_6S_WINDOW_MATCHED_OOD_CALIBRATION",
+  "experimental_only": true,
+  "thresholds_unchanged": {
+    "rms_threshold": 0.015,
+    "max_abs_z_threshold": 6.0,
+    "rms_z_threshold": 2.5,
+    "smoothing_windows": 4
+  },
+  "train_pair_ids": [
+    "pair_002",
+    "pair_003",
+    "pair_004",
+    "pair_005",
+    "pair_006",
+    "pair_008",
+    "pair_009",
+    "pair_010",
+    "pair_011",
+    "pair_012",
+    "pair_013",
+    "pair_015",
+    "pair_016",
+    "pair_017",
+    "pair_018",
+    "pair_019",
+    "pair_021",
+    "pair_022",
+    "pair_024",
+    "pair_025",
+    "pair_026",
+    "pair_027",
+    "pair_028",
+    "pair_030",
+    "pair_031",
+    "pair_032",
+    "pair_033",
+    "pair_034",
+    "pair_036",
+    "pair_037",
+    "pair_038",
+    "pair_039",
+    "pair_041",
+    "pair_042",
+    "pair_043",
+    "pair_044"
+  ],
+  "train_recording_ids": [
+    "live_002",
+    "live_003",
+    "live_004",
+    "live_005",
+    "live_006",
+    "live_008",
+    "live_009",
+    "live_010",
+    "live_011",
+    "live_012",
+    "live_013",
+    "live_015",
+    "live_016",
+    "live_017",
+    "live_018",
+    "live_019",
+    "live_021",
+    "live_022",
+    "live_024",
+    "live_025",
+    "live_026",
+    "live_027",
+    "live_028",
+    "live_030",
+    "live_031",
+    "live_032",
+    "live_033",
+    "live_034",
+    "live_036",
+    "live_037",
+    "live_038",
+    "live_039",
+    "live_041",
+    "live_042",
+    "live_043",
+    "live_044",
+    "pb_002",
+    "pb_003",
+    "pb_004",
+    "pb_005",
+    "pb_006",
+    "pb_008",
+    "pb_009",
+    "pb_010",
+    "pb_011",
+    "pb_012",
+    "pb_013",
+    "pb_015",
+    "pb_016",
+    "pb_017",
+    "pb_018",
+    "pb_019",
+    "pb_021",
+    "pb_022",
+    "pb_024",
+    "pb_025",
+    "pb_026",
+    "pb_027",
+    "pb_028",
+    "pb_030",
+    "pb_031",
+    "pb_032",
+    "pb_033",
+    "pb_034",
+    "pb_036",
+    "pb_037",
+    "pb_038",
+    "pb_039",
+    "pb_041",
+    "pb_042",
+    "pb_043",
+    "pb_044"
+  ],
+  "test_pair_ids": [
+    "pair_001",
+    "pair_007",
+    "pair_014",
+    "pair_020",
+    "pair_023",
+    "pair_029",
+    "pair_035",
+    "pair_040",
+    "pair_045"
+  ],
+  "test_recording_ids": [
+    "live_001",
+    "live_007",
+    "live_014",
+    "live_020",
+    "live_023",
+    "live_029",
+    "live_035",
+    "live_040",
+    "live_045",
+    "pb_001",
+    "pb_007",
+    "pb_014",
+    "pb_020",
+    "pb_023",
+    "pb_029",
+    "pb_035",
+    "pb_040",
+    "pb_045"
+  ],
+  "leakage_free_verified": true,
+  "reference_windows": 331,
+  "bypass_violations": 0,
+  "counts": {
+    "PHONE_LIVE": {
+      "total": 34,
+      "gated": 0,
+      "ood": 0,
+      "pred_live": 34,
+      "pred_pb": 0,
+      "pred_uncertain_id": 0
+    },
+    "PHONE_PLAYBACK": {
+      "total": 41,
+      "gated": 0,
+      "ood": 0,
+      "pred_live": 0,
+      "pred_pb": 41,
+      "pred_uncertain_id": 0
+    },
+    "AMD_OOD": {
+      "total": 3,
+      "gated": 0,
+      "ood": 3,
+      "pred_live": 0,
+      "pred_pb": 0,
+      "pred_uncertain_id": 0
+    },
+    "SILENCE": {
+      "total": 2,
+      "gated": 2,
+      "ood": 0,
+      "pred_live": 0,
+      "pred_pb": 0,
+      "pred_uncertain_id": 0
+    }
+  },
+  "ood_score_summaries": {
+    "PHONE_LIVE": {
+      "max_abs_z": {
+        "count": 34,
+        "min": 1.657,
+        "median": 2.717,
+        "max": 4.093
+      },
+      "rms_z": {
+        "count": 34,
+        "min": 0.718,
+        "median": 0.964,
+        "max": 1.209
+      }
+    },
+    "PHONE_PLAYBACK": {
+      "max_abs_z": {
+        "count": 41,
+        "min": 1.865,
+        "median": 2.742,
+        "max": 5.26
+      },
+      "rms_z": {
+        "count": 41,
+        "min": 0.706,
+        "median": 0.931,
+        "max": 1.262
+      }
+    },
+    "AMD_OOD": {
+      "max_abs_z": {
+        "count": 3,
+        "min": 20.675,
+        "median": 20.817,
+        "max": 20.901
+      },
+      "rms_z": {
+        "count": 3,
+        "min": 2.755,
+        "median": 2.841,
+        "max": 2.883
+      }
+    },
+    "SILENCE": {
+      "max_abs_z": {
+        "count": 0
+      },
+      "rms_z": {
+        "count": 0
+      }
+    }
+  },
+  "per_file_results": [
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_001 (datasets/live/aud1.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.094518,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.937,
+          "rms_z": 1.174,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.110743,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.977,
+          "rms_z": 1.131,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.108989,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.499,
+          "rms_z": 1.082,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_001 (datasets/playback/playback1.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.074116,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.126,
+          "rms_z": 0.865,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.07951,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 1.865,
+          "rms_z": 0.725,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.081862,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.153,
+          "rms_z": 0.706,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_007 (datasets/live/aud7.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.084079,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.49,
+          "rms_z": 0.967,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.092322,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.725,
+          "rms_z": 0.718,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.100082,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 4.093,
+          "rms_z": 0.879,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.101897,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.084,
+          "rms_z": 0.766,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_007 (datasets/playback/playback7.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.045602,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.998,
+          "rms_z": 1.095,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.065069,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.374,
+          "rms_z": 1.062,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.064769,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.243,
+          "rms_z": 0.963,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.076178,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.565,
+          "rms_z": 0.837,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.076353,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.947,
+          "rms_z": 0.769,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 5,
+          "start_sec": 7.5,
+          "end_sec": 13.5,
+          "rms": 0.06897,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.159,
+          "rms_z": 0.871,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_014 (datasets/live/aud14.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.063844,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.755,
+          "rms_z": 0.901,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.072371,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 1.657,
+          "rms_z": 0.775,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.070325,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.506,
+          "rms_z": 0.927,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_014 (datasets/playback/playback 14.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.063306,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 5.26,
+          "rms_z": 1.193,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.076782,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.05,
+          "rms_z": 0.888,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.059284,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.869,
+          "rms_z": 0.859,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.062418,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.908,
+          "rms_z": 0.856,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.060888,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.65,
+          "rms_z": 0.931,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_020 (datasets/live/aud20.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.074874,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 1.941,
+          "rms_z": 0.808,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.074594,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.919,
+          "rms_z": 0.896,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.077732,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.518,
+          "rms_z": 0.924,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.075366,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.32,
+          "rms_z": 0.963,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.077292,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.767,
+          "rms_z": 1.173,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_020 (datasets/playback/playback20.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.097165,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.147,
+          "rms_z": 0.777,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.081136,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.069,
+          "rms_z": 0.949,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.080033,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.522,
+          "rms_z": 0.901,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.08016,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 1.907,
+          "rms_z": 0.775,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.079877,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.175,
+          "rms_z": 0.82,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_023 (datasets/live/aud23.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.075264,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.315,
+          "rms_z": 0.941,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.070841,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.325,
+          "rms_z": 0.984,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.08386,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.876,
+          "rms_z": 1.023,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.086929,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.673,
+          "rms_z": 1.154,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.091269,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.709,
+          "rms_z": 1.209,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_023 (datasets/playback/playback23.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.097119,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.297,
+          "rms_z": 0.897,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.105809,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.56,
+          "rms_z": 0.991,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.099287,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.491,
+          "rms_z": 0.967,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.100819,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.294,
+          "rms_z": 0.854,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.099306,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.872,
+          "rms_z": 1.022,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_029 (datasets/live/aud29.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.105294,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.568,
+          "rms_z": 1.014,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.109238,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.61,
+          "rms_z": 1.07,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.100651,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 4.071,
+          "rms_z": 1.149,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.104291,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.6,
+          "rms_z": 1.156,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.089894,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.965,
+          "rms_z": 1.084,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_029 (datasets/playback/playback 29.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.084435,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.601,
+          "rms_z": 1.231,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.088192,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.908,
+          "rms_z": 1.262,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.094517,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.742,
+          "rms_z": 1.187,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.090649,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.851,
+          "rms_z": 1.045,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_035 (datasets/live/aud35.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.089133,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.533,
+          "rms_z": 0.964,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.065486,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.037,
+          "rms_z": 0.901,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.075232,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.602,
+          "rms_z": 0.823,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.080089,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.566,
+          "rms_z": 0.825,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_035 (datasets/playback/playback35.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.075919,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.71,
+          "rms_z": 0.857,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.080603,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.596,
+          "rms_z": 0.933,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.08417,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.667,
+          "rms_z": 1.151,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 3,
+          "start_sec": 4.5,
+          "end_sec": 10.5,
+          "rms": 0.077647,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.769,
+          "rms_z": 0.936,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 4,
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "rms": 0.075949,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.19,
+          "rms_z": 1.164,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 5,
+          "start_sec": 7.5,
+          "end_sec": 13.5,
+          "rms": 0.083481,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.833,
+          "rms_z": 0.913,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 6,
+          "start_sec": 9.0,
+          "end_sec": 15.0,
+          "rms": 0.085677,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.286,
+          "rms_z": 0.812,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_040 (datasets/live/aud40.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.068076,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.286,
+          "rms_z": 0.909,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.076174,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.588,
+          "rms_z": 1.042,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.080297,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.005,
+          "rms_z": 1.001,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_040 (datasets/playback/playback40.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.08934,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.245,
+          "rms_z": 0.852,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.07767,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.565,
+          "rms_z": 1.102,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.082803,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 3.044,
+          "rms_z": 1.215,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_LIVE",
+      "name": "live_045 (datasets/live/aud45.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.064428,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 1.897,
+          "rms_z": 0.755,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.070969,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.85,
+          "rms_z": 0.877,
+          "raw_label": "LIVE_LIKELY",
+          "final_label": "LIVE_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "PHONE_PLAYBACK",
+      "name": "pb_045 (datasets/playback/playback45.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.051187,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.084,
+          "rms_z": 0.911,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.057202,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 2.703,
+          "rms_z": 0.989,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.058596,
+          "gated": false,
+          "ood": false,
+          "max_abs_z": 4.11,
+          "rms_z": 1.132,
+          "raw_label": "PLAYBACK_LIKELY",
+          "final_label": "PLAYBACK_LIKELY",
+          "bypassed": false
+        }
+      ]
+    },
+    {
+      "group": "AMD_OOD",
+      "name": "amd_pb_009 (datasets/amd_wasapi/playback/amd_pb_009.wav)",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.035175,
+          "gated": false,
+          "ood": true,
+          "max_abs_z": 20.901,
+          "rms_z": 2.883,
+          "raw_label": "UNCERTAIN",
+          "final_label": "UNCERTAIN",
+          "bypassed": true
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.035531,
+          "gated": false,
+          "ood": true,
+          "max_abs_z": 20.675,
+          "rms_z": 2.841,
+          "raw_label": "UNCERTAIN",
+          "final_label": "UNCERTAIN",
+          "bypassed": true
+        },
+        {
+          "window_index": 2,
+          "start_sec": 3.0,
+          "end_sec": 9.0,
+          "rms": 0.041169,
+          "gated": false,
+          "ood": true,
+          "max_abs_z": 20.817,
+          "rms_z": 2.755,
+          "raw_label": "UNCERTAIN",
+          "final_label": "UNCERTAIN",
+          "bypassed": true
+        }
+      ]
+    },
+    {
+      "group": "SILENCE",
+      "name": "<synthetic 8s amplitude=1e-4>",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "rms": 0.0001,
+          "gated": true,
+          "ood": false,
+          "max_abs_z": null,
+          "rms_z": null,
+          "raw_label": "UNCERTAIN",
+          "final_label": "UNCERTAIN",
+          "bypassed": true
+        },
+        {
+          "window_index": 1,
+          "start_sec": 1.5,
+          "end_sec": 7.5,
+          "rms": 0.0001,
+          "gated": true,
+          "ood": false,
+          "max_abs_z": null,
+          "rms_z": null,
+          "raw_label": "UNCERTAIN",
+          "final_label": "UNCERTAIN",
+          "bypassed": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Frozen phone models were previously fit on ALL 45 phone pairs (full clips), so held-out phone predictions are NOT out-of-sample model accuracy \u2014 this experiment evaluates ReplayOODGuard calibration only.",
+    "Phone dataset remains session-confounded (separate LIVE/PLAYBACK sessions, single laptop_speaker).",
+    "Experimental reference artifact only; does NOT replace pilot_features_48k.npz."
+  ]
+}
