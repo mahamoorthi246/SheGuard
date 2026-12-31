@@ -129,3 +129,37 @@ def test_original_inputs_not_mutated_and_missing_timestamp_rejected(tmp_path: Pa
 
     with pytest.raises(ValueError, match="Explicit audio_ts"):
         run_offline_demo(audio_json=audio_path, audio_ts=None)
+
+
+def test_vendor_csv_column_map_and_invalid_map(tmp_path: Path, capsys) -> None:
+    mot_path = tmp_path / "vendor_motion.csv"
+    with mot_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["t_s", "x_a", "y_a", "z_a"])
+        for i in range(100):
+            w.writerow([f"{i * 0.02:.4f}", "0.0", "0.0", "25.0" if i == 40 else "9.81"])
+
+    cmap = {"t_s": "timestamp", "x_a": "ax", "y_a": "ay", "z_a": "az"}
+    rc = demo_main(
+        [
+            "--motion-csv", str(mot_path),
+            "--motion-ts", "100.0",
+            "--column-map", json.dumps(cmap),
+        ]
+    )
+    assert rc == 0
+    out_obj = json.loads(capsys.readouterr().out)
+    assert out_obj["original_labels"]["MOTION"] == "SUDDEN_MOVEMENT"
+    assert out_obj["is_calibrated"] is False
+
+    # Missing required column after mapping -> safe FAULT snapshot
+    bad_res = run_offline_demo(
+        motion_csv=mot_path,
+        motion_ts=100.0,
+        column_map={"t_s": "timestamp"},
+    )
+    assert bad_res.modality_availability["MOTION"] == "FAULT"
+
+    # Malformed --column-map JSON rejected
+    with pytest.raises(ValueError, match="Invalid --column-map JSON"):
+        demo_main(["--motion-csv", str(mot_path), "--motion-ts", "100.0", "--column-map", "{bad"])

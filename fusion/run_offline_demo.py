@@ -130,6 +130,23 @@ def _build_location_snapshot(
         )
 
 
+def _parse_column_map(raw: Optional[str]) -> Optional[Dict[str, str]]:
+    if raw is None or not raw.strip():
+        return None
+    try:
+        parsed = json.loads(raw)
+    except Exception as exc:
+        raise ValueError(f"Invalid --column-map JSON: {exc}") from exc
+    if not isinstance(parsed, dict) or not parsed:
+        raise ValueError("--column-map must be a non-empty JSON object mapping str -> str.")
+    clean: Dict[str, str] = {}
+    for k, v in parsed.items():
+        if not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip():
+            raise ValueError("--column-map keys and values must be non-empty strings.")
+        clean[k.strip()] = v.strip()
+    return clean
+
+
 def _build_motion_snapshot(
     *,
     motion_csv: Optional[Union[str, Path]],
@@ -138,6 +155,7 @@ def _build_motion_snapshot(
     motion_timestamp_unit: str = "s",
     motion_accel_unit: str = "m/s^2",
     motion_gyro_unit: str = "rad/s",
+    column_map: Optional[Dict[str, str]] = None,
 ) -> Optional[ModalitySnapshot]:
     if motion_csv is None:
         return None
@@ -153,6 +171,7 @@ def _build_motion_snapshot(
             timestamp_unit=motion_timestamp_unit,
             accel_unit=motion_accel_unit,
             gyro_unit=motion_gyro_unit,
+            column_map=column_map,
         )
         report = replay_and_validate_csv(
             motion_csv,
@@ -193,6 +212,7 @@ def run_offline_demo(
     motion_timestamp_unit: str = "s",
     motion_accel_unit: str = "m/s^2",
     motion_gyro_unit: str = "rad/s",
+    column_map: Optional[Dict[str, str]] = None,
     timestamp_kind: TimestampKind = TimestampKind.WALL_CLOCK_UTC,
     reference_ts: Optional[float] = None,
     fusion_config: FusionConfig = FusionConfig(),
@@ -216,6 +236,7 @@ def run_offline_demo(
         motion_timestamp_unit=motion_timestamp_unit,
         motion_accel_unit=motion_accel_unit,
         motion_gyro_unit=motion_gyro_unit,
+        column_map=column_map,
     )
 
     engine = MultimodalFusionEngine(config=fusion_config)
@@ -243,6 +264,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--motion-accel-unit", default="m/s^2", choices=("m/s^2", "m/s2", "g"))
     parser.add_argument("--motion-gyro-unit", default="rad/s", choices=("rad/s", "deg/s"))
     parser.add_argument(
+        "--column-map",
+        default=None,
+        help='Optional JSON object mapping vendor CSV columns to canonical names.',
+    )
+    parser.add_argument(
         "--timestamp-kind",
         default=TimestampKind.WALL_CLOCK_UTC.value,
         choices=(TimestampKind.WALL_CLOCK_UTC.value, TimestampKind.MONOTONIC.value),
@@ -252,6 +278,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--max-snapshot-age-sec", type=float, default=15.0)
     args = parser.parse_args(argv)
 
+    col_map = _parse_column_map(args.column_map)
     result = run_offline_demo(
         audio_json=args.audio_json,
         audio_wav=args.audio_wav,
@@ -263,6 +290,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         motion_timestamp_unit=args.motion_timestamp_unit,
         motion_accel_unit=args.motion_accel_unit,
         motion_gyro_unit=args.motion_gyro_unit,
+        column_map=col_map,
         timestamp_kind=TimestampKind(args.timestamp_kind),
         reference_ts=args.reference_ts,
         fusion_config=FusionConfig(

@@ -78,3 +78,53 @@ def test_validator_reports_unknown_rate_on_gapped_csv(tmp_path: Path) -> None:
     assert summary.timestamp_gaps_detected == 1
     assert summary.unknown_window_count >= 1
     assert summary.unknown_window_rate == 1.0
+
+
+def test_validator_cli_vendor_column_map_and_invalid_map(tmp_path: Path, capsys) -> None:
+    import json
+    import pytest
+    from motion.experiments.motion_bridge.dataset_validator import (
+        main as validator_main,
+        parse_column_map,
+    )
+
+    p = _write_csv(
+        tmp_path / "vendor.csv",
+        ["t_ns", "accX", "accY", "accZ", "gyroX", "gyroY", "gyroZ"],
+        [[f"{i * 20_000_000}", "0.0", "0.0", "9.81", "0.0", "0.0", "0.0"] for i in range(100)],
+    )
+    cmap = json.dumps(
+        {
+            "t_ns": "timestamp",
+            "accX": "ax",
+            "accY": "ay",
+            "accZ": "az",
+            "gyroX": "gx",
+            "gyroY": "gy",
+            "gyroZ": "gz",
+        }
+    )
+    rc = validator_main(
+        [
+            "--csv", str(p),
+            "--category", "stationary_desk",
+            "--placement", "desk",
+            "--timestamp-unit", "ns",
+            "--accel-unit", "m/s^2",
+            "--gyro-unit", "rad/s",
+            "--column-map", cmap,
+        ]
+    )
+    assert rc == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["emitted_samples"] == 100
+    assert out["gyro_availability_ratio"] == 1.0
+    assert out["all_uncalibrated"] is True
+
+    # Malformed column-map JSON rejected
+    with pytest.raises(ValueError, match="Invalid --column-map JSON"):
+        parse_column_map("{bad json")
+    with pytest.raises(ValueError, match="non-empty JSON object"):
+        parse_column_map("[]")
+    with pytest.raises(ValueError, match="non-empty strings"):
+        parse_column_map('{"": "timestamp"}')

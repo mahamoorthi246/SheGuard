@@ -185,6 +185,24 @@ def validate_recording_csv(
     return _compute_quality_from_report(report, category=category, placement=placement)
 
 
+def parse_column_map(raw: Optional[str]) -> Optional[Dict[str, str]]:
+    """Parse an optional JSON object mapping vendor CSV headers to canonical names."""
+    if raw is None or not raw.strip():
+        return None
+    try:
+        parsed = json.loads(raw)
+    except Exception as exc:
+        raise ValueError(f"Invalid --column-map JSON: {exc}") from exc
+    if not isinstance(parsed, dict) or not parsed:
+        raise ValueError("--column-map must be a non-empty JSON object mapping str -> str.")
+    clean: Dict[str, str] = {}
+    for k, v in parsed.items():
+        if not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip():
+            raise ValueError("--column-map keys and values must be non-empty strings.")
+        clean[k.strip()] = v.strip()
+    return clean
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Validate and replay a smartphone IMU CSV recording (offline)."
@@ -196,16 +214,23 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--accel-unit", default="m/s^2", choices=("m/s^2", "m/s2", "g"))
     parser.add_argument("--gyro-unit", default="rad/s", choices=("rad/s", "deg/s"))
     parser.add_argument(
+        "--column-map",
+        default=None,
+        help='Optional JSON object mapping vendor column names to canonical names, e.g. \'{"t":"timestamp","x":"ax"}\'.',
+    )
+    parser.add_argument(
         "--real-data",
         action="store_true",
         help="Explicitly mark input as a real smartphone recording (never set for synthetic data).",
     )
     args = parser.parse_args(argv)
 
+    col_map = parse_column_map(args.column_map)
     cfg = BridgeCSVReplayConfig(
         timestamp_unit=args.timestamp_unit,
         accel_unit=args.accel_unit,
         gyro_unit=args.gyro_unit,
+        column_map=col_map,
     )
     summary = validate_recording_csv(
         args.csv,
